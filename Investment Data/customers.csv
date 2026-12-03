@@ -1,0 +1,16 @@
+customerId,name,email,age,income,investmentExperience,joinDate,totalInvestment,occupation,riskTolerance,investmentGoals
+CUST001,John Smith,john.smith@email.com,35,85000,INTERMEDIATE,2020-03-15,250000,Software Engineer,MODERATE,Long-term growth
+CUST002,Sarah Johnson,sarah.johnson@email.com,42,120000,ADVANCED,2018-07-22,580000,Marketing Director,AGGRESSIVE,Wealth accumulation
+CUST003,Mike Chen,mike.chen@email.com,28,65000,BEGINNER,2023-01-10,45000,Data Analyst,CONSERVATIVE,Emergency fund building
+CUST004,Emily Rodriguez,emily.rodriguez@email.com,55,150000,EXPERT,2015-09-08,1250000,Financial Advisor,MODERATE,Retirement planning
+CUST005,David Wilson,david.wilson@email.com,31,95000,INTERMEDIATE,2021-11-12,180000,Product Manager,AGGRESSIVE,Technology growth
+CUST006,Lisa Thompson,lisa.thompson@email.com,48,110000,ADVANCED,2019-04-20,450000,Healthcare Administrator,MODERATE,Diversified growth
+CUST007,Robert Davis,robert.davis@email.com,62,75000,INTERMEDIATE,2017-02-14,680000,Teacher,CONSERVATIVE,Income generation
+CUST008,Amanda Clark,amanda.clark@email.com,29,78000,BEGINNER,2022-08-05,65000,Nurse,MODERATE,Home down payment
+CUST009,James Martinez,james.martinez@email.com,38,135000,ADVANCED,2019-12-03,395000,Investment Banker,AGGRESSIVE,High growth
+CUST010,Jennifer Lee,jennifer.lee@email.com,45,88000,INTERMEDIATE,2020-06-18,320000,Operations Manager,MODERATE,Children's education
+CUST011,Thomas Anderson,thomas.anderson@email.com,33,105000,INTERMEDIATE,2021-03-25,215000,Architect,MODERATE,Portfolio diversification
+CUST012,Maria Garcia,maria.garcia@email.com,52,92000,ADVANCED,2018-10-11,485000,HR Director,CONSERVATIVE,Stable income
+CUST013,Kevin Brown,kevin.brown@email.com,26,58000,BEGINNER,2023-05-14,28000,Junior Developer,AGGRESSIVE,Long-term wealth
+CUST014,Rachel White,rachel.white@email.com,41,125000,EXPERT,2016-08-30,750000,CFO,MODERATE,Executive compensation
+CUST015,Daniel Taylor,daniel.taylor@email.com,59,98000,ADVANCED,2017-12-07,820000,Government Official,CONSERVATIVE,Pre-retirement security

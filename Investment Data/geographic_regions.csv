@@ -1,0 +1,6 @@
+regionId,name,description,economicIndicator,populationDensity,marketMaturity
+NORTHEAST,Northeast US,"New York, Boston, Philadelphia area",Strong,High,Mature
+SOUTHEAST,Southeast US,"Florida, Georgia, Carolinas",Growing,Medium,Developing
+MIDWEST,Midwest US,"Chicago, Detroit, Cleveland area",Stable,Medium,Mature
+WEST,West Coast US,"California, Washington, Oregon",Strong,High,Mature
+SOUTHWEST,Southwest US,"Texas, Arizona, New Mexico",Growing,Medium,Developing

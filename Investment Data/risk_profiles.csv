@@ -1,0 +1,4 @@
+profileId,name,riskLevel,description,maxVolatility
+CONSERVATIVE,Conservative,1,"Low risk, stable returns",0.15
+MODERATE,Moderate,2,Balanced risk and returns,0.25
+AGGRESSIVE,Aggressive,3,"High risk, high potential returns",0.4

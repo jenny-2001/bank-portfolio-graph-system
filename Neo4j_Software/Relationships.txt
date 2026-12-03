@@ -1,0 +1,277 @@
+Create Comprehensive Relationships
+// Customer owns Portfolio relationships
+MATCH (c:Customer {customerId: "CUST001"}), (p:Portfolio {portfolioId: "PORT001"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST002"}), (p:Portfolio {portfolioId: "PORT002"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST003"}), (p:Portfolio {portfolioId: "PORT003"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST004"}), (p:Portfolio {portfolioId: "PORT004"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST005"}), (p:Portfolio {portfolioId: "PORT005"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST006"}), (p:Portfolio {portfolioId: "PORT006"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST007"}), (p:Portfolio {portfolioId: "PORT007"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST008"}), (p:Portfolio {portfolioId: "PORT008"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST009"}), (p:Portfolio {portfolioId: "PORT009"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST010"}), (p:Portfolio {portfolioId: "PORT010"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST011"}), (p:Portfolio {portfolioId: "PORT011"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST012"}), (p:Portfolio {portfolioId: "PORT012"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST013"}), (p:Portfolio {portfolioId: "PORT013"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST014"}), (p:Portfolio {portfolioId: "PORT014"}) CREATE (c)-[:OWNS]->(p);
+MATCH (c:Customer {customerId: "CUST015"}), (p:Portfolio {portfolioId: "PORT015"}) CREATE (c)-[:OWNS]->(p);
+
+// Customer has Risk Profile relationships
+MATCH (c:Customer {customerId: "CUST001"}), (r:RiskProfile {profileId: "MODERATE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST002"}), (r:RiskProfile {profileId: "AGGRESSIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST003"}), (r:RiskProfile {profileId: "CONSERVATIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST004"}), (r:RiskProfile {profileId: "MODERATE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST005"}), (r:RiskProfile {profileId: "AGGRESSIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST006"}), (r:RiskProfile {profileId: "MODERATE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST007"}), (r:RiskProfile {profileId: "CONSERVATIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST008"}), (r:RiskProfile {profileId: "MODERATE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST009"}), (r:RiskProfile {profileId: "AGGRESSIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST010"}), (r:RiskProfile {profileId: "MODERATE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST011"}), (r:RiskProfile {profileId: "MODERATE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST012"}), (r:RiskProfile {profileId: "CONSERVATIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST013"}), (r:RiskProfile {profileId: "AGGRESSIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST014"}), (r:RiskProfile {profileId: "MODERATE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+MATCH (c:Customer {customerId: "CUST015"}), (r:RiskProfile {profileId: "CONSERVATIVE"}) CREATE (c)-[:HAS_RISK_PROFILE]->(r);
+
+// Customer advised by Investment Advisor relationships
+MATCH (c:Customer {customerId: "CUST001"}), (ia:InvestmentAdvisor {advisorId: "ADV002"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST002"}), (ia:InvestmentAdvisor {advisorId: "ADV003"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST003"}), (ia:InvestmentAdvisor {advisorId: "ADV004"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST004"}), (ia:InvestmentAdvisor {advisorId: "ADV001"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST005"}), (ia:InvestmentAdvisor {advisorId: "ADV004"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST006"}), (ia:InvestmentAdvisor {advisorId: "ADV002"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST007"}), (ia:InvestmentAdvisor {advisorId: "ADV001"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST008"}), (ia:InvestmentAdvisor {advisorId: "ADV004"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST009"}), (ia:InvestmentAdvisor {advisorId: "ADV005"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST010"}), (ia:InvestmentAdvisor {advisorId: "ADV002"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST011"}), (ia:InvestmentAdvisor {advisorId: "ADV003"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST012"}), (ia:InvestmentAdvisor {advisorId: "ADV001"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST013"}), (ia:InvestmentAdvisor {advisorId: "ADV004"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST014"}), (ia:InvestmentAdvisor {advisorId: "ADV005"}) CREATE (c)-[:ADVISED_BY]->(ia);
+MATCH (c:Customer {customerId: "CUST015"}), (ia:InvestmentAdvisor {advisorId: "ADV001"}) CREATE (c)-[:ADVISED_BY]->(ia);
+
+// Customer located in Geographic Region relationships
+MATCH (c:Customer {customerId: "CUST001"}), (gr:GeographicRegion {regionId: "NORTHEAST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST002"}), (gr:GeographicRegion {regionId: "WEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST003"}), (gr:GeographicRegion {regionId: "WEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST004"}), (gr:GeographicRegion {regionId: "NORTHEAST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST005"}), (gr:GeographicRegion {regionId: "WEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST006"}), (gr:GeographicRegion {regionId: "MIDWEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST007"}), (gr:GeographicRegion {regionId: "SOUTHEAST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST008"}), (gr:GeographicRegion {regionId: "SOUTHEAST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST009"}), (gr:GeographicRegion {regionId: "NORTHEAST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST010"}), (gr:GeographicRegion {regionId: "MIDWEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST011"}), (gr:GeographicRegion {regionId: "SOUTHWEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST012"}), (gr:GeographicRegion {regionId: "SOUTHWEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST013"}), (gr:GeographicRegion {regionId: "WEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST014"}), (gr:GeographicRegion {regionId: "NORTHEAST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+MATCH (c:Customer {customerId: "CUST015"}), (gr:GeographicRegion {regionId: "MIDWEST"}) CREATE (c)-[:LOCATED_IN]->(gr);
+
+
+
+
+Create Comprehensive Transactions
+CREATE (t1:Transaction {
+  transactionId: "TXN001", type: "BUY", date: date("2023-08-15"), shares: 100,
+  pricePerShare: 165.00, totalAmount: 16500.00, commission: 8.25,
+  timestamp: datetime("2023-08-15T10:30:00")
+})
+CREATE (t2:Transaction {
+  transactionId: "TXN002", type: "BUY", date: date("2023-09-10"), shares: 200,
+  pricePerShare: 420.00, totalAmount: 84000.00, commission: 15.50,
+  timestamp: datetime("2023-09-10T14:15:00")
+})
+CREATE (t3:Transaction {
+  transactionId: "TXN003", type: "SELL", date: date("2024-06-20"), shares: 25,
+  pricePerShare: 172.50, totalAmount: 4312.50, commission: 6.75,
+  timestamp: datetime("2024-06-20T11:45:00")
+})
+CREATE (t4:Transaction {
+  transactionId: "TXN004", type: "BUY", date: date("2023-06-20"), shares: 150,
+  pricePerShare: 135.00, totalAmount: 20250.00, commission: 12.80,
+  timestamp: datetime("2023-06-20T09:20:00")
+})
+CREATE (t5:Transaction {
+  transactionId: "TXN005", type: "BUY", date: date("2022-01-10"), shares: 40,
+  pricePerShare: 420.00, totalAmount: 16800.00, commission: 10.50,
+  timestamp: datetime("2022-01-10T13:45:00")
+})
+CREATE (t6:Transaction {
+  transactionId: "TXN006", type: "BUY", date: date("2023-05-20"), shares: 75,
+  pricePerShare: 350.00, totalAmount: 26250.00, commission: 14.25,
+  timestamp: datetime("2023-05-20T15:30:00")
+})
+CREATE (t7:Transaction {
+  transactionId: "TXN007", type: "SELL", date: date("2024-05-15"), shares: 50,
+  pricePerShare: 888.50, totalAmount: 44425.00, commission: 22.15,
+  timestamp: datetime("2024-05-15T10:15:00")
+})
+CREATE (t8:Transaction {
+  transactionId: "TXN008", type: "BUY", date: date("2020-09-12"), shares: 250,
+  pricePerShare: 158.00, totalAmount: 39500.00, commission: 18.75,
+  timestamp: datetime("2020-09-12T11:30:00")
+})
+CREATE (t9:Transaction {
+  transactionId: "TXN009", type: "BUY", date: date("2023-04-10"), shares: 1000,
+  pricePerShare: 98.50, totalAmount: 98500.00, commission: 45.25,
+  timestamp: datetime("2023-04-10T14:20:00")
+})
+CREATE (t10:Transaction {
+  transactionId: "TXN010", type: "SELL", date: date("2024-03-25"), shares: 30,
+  pricePerShare: 320.80, totalAmount: 9624.00, commission: 12.50,
+  timestamp: datetime("2024-03-25T16:45:00")
+})
+CREATE (t11:Transaction {
+  transactionId: "TXN011", type: "BUY", date: date("2018-04-20"), shares: 800,
+  pricePerShare: 52.30, totalAmount: 41840.00, commission: 25.50,
+  timestamp: datetime("2018-04-20T10:45:00")
+})
+CREATE (t12:Transaction {
+  transactionId: "TXN012", type: "BUY", date: date("2024-02-01"), shares: 50,
+  pricePerShare: 435.00, totalAmount: 21750.00, commission: 11.25,
+  timestamp: datetime("2024-02-01T12:30:00")
+})
+CREATE (t13:Transaction {
+  transactionId: "TXN013", type: "DIVIDEND", date: date("2024-03-15"), shares: 300,
+  pricePerShare: 1.85, totalAmount: 555.00, commission: 0.00,
+  timestamp: datetime("2024-03-15T09:00:00")
+})
+CREATE (t14:Transaction {
+  transactionId: "TXN014", type: "BUY", date: date("2022-03-20"), shares: 60,
+  pricePerShare: 280.50, totalAmount: 16830.00, commission: 9.50,
+  timestamp: datetime("2022-03-20T14:15:00")
+})
+CREATE (t15:Transaction {
+  transactionId: "TXN015", type: "SELL", date: date("2024-04-10"), shares: 200,
+  pricePerShare: 87.25, totalAmount: 17450.00, commission: 8.75,
+  timestamp: datetime("2024-04-10T11:20:00")
+})
+CREATE (t16:Transaction {
+  transactionId: "TXN016", type: "BUY", date: date("2021-06-15"), shares: 120,
+  pricePerShare: 155.00, totalAmount: 18600.00, commission: 11.50,
+  timestamp: datetime("2021-06-15T13:20:00")
+})
+CREATE (t17:Transaction {
+  transactionId: "TXN017", type: "BUY", date: date("2022-11-10"), shares: 150,
+  pricePerShare: 55.20, totalAmount: 8280.00, commission: 7.80,
+  timestamp: datetime("2022-11-10T10:45:00")
+})
+CREATE (t18:Transaction {
+  transactionId: "TXN018", type: "SELL", date: date("2024-01-25"), shares: 80,
+  pricePerShare: 165.50, totalAmount: 13240.00, commission: 9.25,
+  timestamp: datetime("2024-01-25T14:30:00")
+})
+CREATE (t19:Transaction {
+  transactionId: "TXN019", type: "BUY", date: date("2023-07-18"), shares: 200,
+  pricePerShare: 145.00, totalAmount: 29000.00, commission: 16.80,
+  timestamp: datetime("2023-07-18T11:15:00")
+})
+CREATE (t20:Transaction {
+  transactionId: "TXN020", type: "BUY", date: date("2022-02-15"), shares: 120,
+  pricePerShare: 320.00, totalAmount: 38400.00, commission: 18.50,
+  timestamp: datetime("2022-02-15T15:45:00")
+});
+
+// Connect transactions to customers, assets, and brokers (Updated)
+MATCH (c:Customer {customerId: "CUST001"}), (t:Transaction {transactionId: "TXN001"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST001"}), (t:Transaction {transactionId: "TXN002"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST001"}), (t:Transaction {transactionId: "TXN006"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST002"}), (t:Transaction {transactionId: "TXN004"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST002"}), (t:Transaction {transactionId: "TXN009"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST003"}), (t:Transaction {transactionId: "TXN012"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST005"}), (t:Transaction {transactionId: "TXN005"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST005"}), (t:Transaction {transactionId: "TXN014"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST005"}), (t:Transaction {transactionId: "TXN020"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST006"}), (t:Transaction {transactionId: "TXN008"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST007"}), (t:Transaction {transactionId: "TXN011"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST007"}), (t:Transaction {transactionId: "TXN013"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST008"}), (t:Transaction {transactionId: "TXN017"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST009"}), (t:Transaction {transactionId: "TXN019"}) CREATE (c)-[:EXECUTED]->(t);
+MATCH (c:Customer {customerId: "CUST010"}), (t:Transaction {transactionId: "TXN016"}) CREATE (c)-[:EXECUTED]->(t);
+
+MATCH (t:Transaction {transactionId: "TXN001"}), (a:Asset {assetId: "AAPL"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN002"}), (a:Asset {assetId: "SPY"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN003"}), (a:Asset {assetId: "AAPL"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN004"}), (a:Asset {assetId: "GOOGL"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN005"}), (a:Asset {assetId: "NVDA"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN006"}), (a:Asset {assetId: "MSFT"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN007"}), (a:Asset {assetId: "NVDA"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN008"}), (a:Asset {assetId: "JNJ"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN009"}), (a:Asset {assetId: "AGG"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN010"}), (a:Asset {assetId: "META"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN011"}), (a:Asset {assetId: "KO"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN012"}), (a:Asset {assetId: "SPY"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN013"}), (a:Asset {assetId: "JNJ"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN014"}), (a:Asset {assetId: "META"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN015"}), (a:Asset {assetId: "VNQ"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN016"}), (a:Asset {assetId: "WMT"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN017"}), (a:Asset {assetId: "VXUS"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN018"}), (a:Asset {assetId: "JPM"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN019"}), (a:Asset {assetId: "JPM"}) CREATE (t)-[:INVOLVES]->(a);
+MATCH (t:Transaction {transactionId: "TXN020"}), (a:Asset {assetId: "QQQ"}) CREATE (t)-[:INVOLVES]->(a);
+
+MATCH (b:Broker {brokerId: "BROKER001"}), (t:Transaction {transactionId: "TXN001"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER002"}), (t:Transaction {transactionId: "TXN002"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER001"}), (t:Transaction {transactionId: "TXN003"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER003"}), (t:Transaction {transactionId: "TXN004"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER004"}), (t:Transaction {transactionId: "TXN005"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER002"}), (t:Transaction {transactionId: "TXN006"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER004"}), (t:Transaction {transactionId: "TXN007"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER001"}), (t:Transaction {transactionId: "TXN008"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER003"}), (t:Transaction {transactionId: "TXN009"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER002"}), (t:Transaction {transactionId: "TXN010"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER005"}), (t:Transaction {transactionId: "TXN011"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER004"}), (t:Transaction {transactionId: "TXN012"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER001"}), (t:Transaction {transactionId: "TXN013"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER004"}), (t:Transaction {transactionId: "TXN014"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER002"}), (t:Transaction {transactionId: "TXN015"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER003"}), (t:Transaction {transactionId: "TXN016"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER004"}), (t:Transaction {transactionId: "TXN017"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER002"}), (t:Transaction {transactionId: "TXN018"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER001"}), (t:Transaction {transactionId: "TXN019"}) CREATE (b)-[:FACILITATES]->(t);
+MATCH (b:Broker {brokerId: "BROKER004"}), (t:Transaction {transactionId: "TXN020"}) CREATE (b)-[:FACILITATES]->(t);
+
+
+CREATE (t1:Transaction {
+  transactionId: "TXN001",
+  type: "BUY",
+  date: date("2023-08-15"),
+  shares: 100,
+  pricePerShare: 165.00,
+  totalAmount: 16500.00,
+  commission: 8.25,
+  timestamp: datetime("2023-08-15T10:30:00")
+})
+CREATE (t2:Transaction {
+  transactionId: "TXN002",
+  type: "BUY",
+  date: date("2023-09-10"),
+  shares: 200,
+  pricePerShare: 420.00,
+  totalAmount: 84000.00,
+  commission: 15.50,
+  timestamp: datetime("2023-09-10T14:15:00")
+})
+CREATE (t3:Transaction {
+  transactionId: "TXN003",
+  type: "SELL",
+  date: date("2024-06-20"),
+  shares: 25,
+  pricePerShare: 172.50,
+  totalAmount: 4312.50,
+  commission: 6.75,
+  timestamp: datetime("2024-06-20T11:45:00")
+});
+
+// Connect transactions to customers, assets, and brokers
+MATCH (c:Customer {customerId: "CUST001"}), (t:Transaction {transactionId: "TXN001"})
+CREATE (c)-[:EXECUTED]->(t);
+
+MATCH (t:Transaction {transactionId: "TXN001"}), (a:Asset {assetId: "AAPL"})
+CREATE (t)-[:INVOLVES]->(a);
+
+MATCH (b:Broker {brokerId: "BROKER001"}), (t:Transaction {transactionId: "TXN001"})
+CREATE (b)-[:FACILITATES]->(t);
+
+
+

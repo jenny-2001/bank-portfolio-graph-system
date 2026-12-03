@@ -1,0 +1,6 @@
+advisorId,name,email,licenseNumber,experience,specialization,clientCapacity,currentClients,rating
+ADV001,Michael Thompson,m.thompson@bank.com,IAR-12345,12,Retirement Planning,150,125,4.8
+ADV002,Jessica Morgan,j.morgan@bank.com,IAR-23456,8,Wealth Management,100,85,4.6
+ADV003,Robert Kim,r.kim@bank.com,IAR-34567,15,Portfolio Management,200,175,4.9
+ADV004,Linda Rodriguez,l.rodriguez@bank.com,IAR-45678,6,Young Professionals,120,95,4.4
+ADV005,David Chang,d.chang@bank.com,IAR-56789,10,High Net Worth,80,65,4.7

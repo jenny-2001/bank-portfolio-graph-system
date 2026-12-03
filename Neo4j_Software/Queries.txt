@@ -1,0 +1,353 @@
+Query 1: Complete Customer Portfolio Dashboard
+
+// Get comprehensive portfolio information for all customers + GRAPH VIEW
+MATCH (c:Customer)-[:OWNS]->(p:Portfolio)-[contains:CONTAINS]->(a:Asset)
+OPTIONAL MATCH (c)-[:HAS_RISK_PROFILE]->(rp:RiskProfile)
+OPTIONAL MATCH (c)-[:ADVISED_BY]->(ia:InvestmentAdvisor)
+OPTIONAL MATCH (c)-[:LOCATED_IN]->(gr:GeographicRegion)
+OPTIONAL MATCH (a)-[:BELONGS_TO]->(s:Sector)
+WITH c, p, a, contains, rp, ia, gr, s,
+     a.currentPrice * contains.shares AS current_value,
+     contains.purchasePrice * contains.shares AS invested_value
+RETURN 
+  // ANALYTICAL DATA
+  c.name AS customer_name,
+  c.age AS age,
+  c.income AS annual_income,
+  c.occupation AS occupation,
+  gr.name AS region,
+  ia.name AS advisor,
+  rp.name AS risk_profile,
+  p.name AS portfolio_name,
+  p.strategy AS strategy,
+  count(a) AS total_assets,
+  sum(current_value) AS current_portfolio_value,
+  sum(invested_value) AS total_invested,
+  round(((sum(current_value) - sum(invested_value)) / sum(invested_value) * 100), 2) AS portfolio_return_pct,
+  
+  // GRAPH VISUALIZATION NODES & RELATIONSHIPS
+  c, p, collect(DISTINCT a) AS assets, rp, ia, gr, collect(DISTINCT s) AS sectors
+ORDER BY current_portfolio_value DESC;
+
+Query 1B: Customer Portfolio Graph Network
+// PURE GRAPH VIEW: Customer portfolio network
+MATCH path = (c:Customer)-[:OWNS]->(p:Portfolio)-[:CONTAINS]->(a:Asset)-[:BELONGS_TO]->(s:Sector)
+WHERE c.name IN ["John Smith", "Sarah Johnson", "Emily Rodriguez"] // Focus on top customers
+OPTIONAL MATCH (c)-[:HAS_RISK_PROFILE]->(rp:RiskProfile)
+OPTIONAL MATCH (c)-[:ADVISED_BY]->(ia:InvestmentAdvisor)
+RETURN path, rp, ia
+LIMIT 100;
+
+
+Query 2: Advanced Risk Analysis by Demographics
+// Analyze portfolio risk distribution + GRAPH VIEW
+MATCH (c:Customer)-[:OWNS]->(p:Portfolio)-[contains:CONTAINS]->(a:Asset)
+MATCH (c)-[:HAS_RISK_PROFILE]->(rp:RiskProfile)
+MATCH (c)-[:LOCATED_IN]->(gr:GeographicRegion)
+WITH c, rp, gr, p, contains,
+     avg(a.volatility) AS avg_portfolio_volatility,
+     avg(a.beta) AS avg_portfolio_beta,
+     count(a) AS total_assets,
+     sum(a.currentPrice * contains.shares) AS portfolio_value,
+     collect(DISTINCT a) AS portfolio_assets
+RETURN 
+  // ANALYTICAL DATA
+  gr.name AS region,
+  rp.name AS risk_profile,
+  count(c) AS customers_count,
+  avg(c.age) AS avg_age,
+  avg(c.income) AS avg_income,
+  avg(portfolio_value) AS avg_portfolio_value,
+  avg(avg_portfolio_volatility) AS avg_risk_level,
+  avg(avg_portfolio_beta) AS avg_beta,
+  avg(total_assets) AS avg_assets_per_portfolio,
+  CASE 
+    WHEN avg(avg_portfolio_volatility) <= avg(rp.maxVolatility) THEN "✅ Within Tolerance"
+    ELSE "⚠️ Exceeds Tolerance"
+  END AS risk_compliance,
+  
+  // GRAPH VISUALIZATION
+  collect(DISTINCT c) AS customers_in_segment,
+  collect(DISTINCT p) AS portfolios_in_segment,
+  rp, gr
+ORDER BY region, risk_profile;
+
+
+
+Query 2B: Risk Profile Network
+// PURE GRAPH VIEW: Risk profile relationships
+MATCH path = (gr:GeographicRegion)<-[:LOCATED_IN]-(c:Customer)-[:HAS_RISK_PROFILE]->(rp:RiskProfile)
+MATCH (c)-[:OWNS]->(p:Portfolio)
+RETURN path, p
+LIMIT 50;
+
+
+
+
+Query 3: Comprehensive Sector Diversification Analysis
+MATCH (c:Customer)-[:OWNS]->(p:Portfolio)-[contains:CONTAINS]->(a:Asset)
+WITH c, p, sum(a.currentPrice * contains.shares) AS total_portfolio_value
+
+MATCH (c)-[:OWNS]->(p)-[contains:CONTAINS]->(a:Asset)-[:BELONGS_TO]->(s:Sector)
+WITH c, p, s, total_portfolio_value,
+     sum(a.currentPrice * contains.shares) AS sector_value,
+     count(a) AS assets_in_sector,
+     collect(a) AS sector_assets
+
+RETURN 
+  // ANALYTICAL DATA
+  c.name AS customer_name,
+  p.name AS portfolio_name,
+  s.name AS sector,
+  round(sector_value, 0) AS sector_value,
+  assets_in_sector,
+  round(100.0 * sector_value / total_portfolio_value, 2) AS percentage_of_portfolio,
+  round(total_portfolio_value, 0) AS total_portfolio_value,
+  
+  // GRAPH VISUALIZATION
+  c, p, s, sector_assets
+ORDER BY customer_name, percentage_of_portfolio DESC;
+
+
+Query 3B: Sector Diversification Network
+// PURE GRAPH VIEW: Sector diversification network
+MATCH path = (c:Customer)-[:OWNS]->(p:Portfolio)-[:CONTAINS]->(a:Asset)-[:BELONGS_TO]->(s:Sector)
+WHERE c.name IN ["Sarah Johnson", "Emily Rodriguez"] // Focus on diversified portfolios
+RETURN path
+LIMIT 200;
+
+
+
+
+Query 3: Market Trend Impact Analysis
+// Analyze market trends impact + GRAPH VIEW
+MATCH (mt:MarketTrend)<-[influenced:INFLUENCED_BY]-(a:Asset)<-[contains:CONTAINS]-(p:Portfolio)<-[:OWNS]-(c:Customer)
+WITH mt, c, p, influenced, contains, a,
+     sum(contains.shares * a.currentPrice * abs(influenced.correlation)) AS weighted_exposure,
+     sum(contains.shares * a.currentPrice) AS total_portfolio_value,
+     avg(influenced.correlation) AS avg_correlation,
+     collect(DISTINCT a) AS affected_assets
+RETURN 
+  // ANALYTICAL DATA
+  mt.name AS market_trend,
+  mt.direction AS trend_direction,
+  mt.strength AS trend_strength,
+  c.name AS customer_name,
+  p.strategy AS portfolio_strategy,
+  round(weighted_exposure, 2) AS trend_exposure,
+  round(total_portfolio_value, 2) AS portfolio_value,
+  round(100.0 * weighted_exposure / total_portfolio_value, 2) AS exposure_percentage,
+  round(avg_correlation, 3) AS correlation_factor,
+  CASE 
+    WHEN avg_correlation > 0.7 AND mt.direction = "UPWARD" THEN "🚀 High Positive Impact"
+    WHEN avg_correlation > 0.7 AND mt.direction = "DOWNWARD" THEN "📉 High Negative Impact"
+    WHEN abs(avg_correlation) < 0.3 THEN " Minimal Impact"
+    ELSE " Moderate Impact"
+  END AS impact_assessment,
+  
+  // GRAPH VISUALIZATION
+  mt, c, p, affected_assets
+ORDER BY exposure_percentage DESC, correlation_factor DESC;
+
+
+Query 4: Investment Advisor Performance Analysis
+// Advisor performance analysis + GRAPH VIEW
+MATCH (ia:InvestmentAdvisor)<-[:ADVISED_BY]-(c:Customer)-[:OWNS]->(p:Portfolio)-[contains:CONTAINS]->(a:Asset)
+WITH ia, c, p, contains, a,
+     sum(contains.shares * contains.purchasePrice) AS total_invested,
+     sum(contains.shares * a.currentPrice) AS current_value,
+     count(DISTINCT a) AS unique_assets,
+     collect(DISTINCT a) AS managed_assets,
+     collect(DISTINCT c) AS advisor_clients
+WITH ia,
+     count(DISTINCT c) AS clients_count,
+     count(DISTINCT p) AS portfolios_managed,
+     sum(total_invested) AS total_invested_all,
+     sum(current_value) AS total_current_value,
+     avg(unique_assets) AS avg_assets_per_portfolio,
+     avg((current_value - total_invested) / total_invested * 100) AS avg_return_pct,
+     head(advisor_clients) AS sample_clients,
+     head(managed_assets) AS sample_assets
+RETURN 
+  // ANALYTICAL DATA
+  ia.name AS advisor_name,
+  ia.specialization AS specialization,
+  ia.experience AS years_experience,
+  ia.rating AS advisor_rating,
+  clients_count,
+  portfolios_managed,
+  round(total_invested_all, 0) AS total_assets_under_management,
+  round(total_current_value, 0) AS current_value_managed,
+  round(avg_return_pct, 2) AS average_client_return_pct,
+  round(avg_assets_per_portfolio, 1) AS avg_assets_per_portfolio,
+  round((total_current_value - total_invested_all), 0) AS total_gains_generated,
+  CASE 
+    WHEN avg_return_pct > 8 THEN "Excellent"
+    WHEN avg_return_pct > 5 THEN "Good"
+    WHEN avg_return_pct > 0 THEN " Positive"
+    ELSE "Needs Improvement"
+  END AS performance_rating,
+  
+  // GRAPH VISUALIZATION
+  ia, sample_clients, sample_assets
+ORDER BY avg_return_pct DESC;
+
+
+
+
+
+
+
+
+
+
+Query 5: Transaction Pattern Analysis
+
+MATCH (c:Customer)-[:EXECUTED]->(t:Transaction)-[:INVOLVES]->(a:Asset)
+MATCH (b:Broker)-[:FACILITATES]->(t)
+OPTIONAL MATCH (a)-[:BELONGS_TO]->(s:Sector)
+WITH c, b, s, t, a,
+     CASE t.type WHEN "BUY" THEN t.totalAmount ELSE 0 END AS buy_amount,
+     CASE t.type WHEN "SELL" THEN t.totalAmount ELSE 0 END AS sell_amount,
+     t.commission AS commission,
+     collect(DISTINCT t) AS customer_transactions
+RETURN 
+  c.name AS customer_name,
+  b.name AS preferred_broker,
+  s.name AS sector_preference,
+  count(t) AS total_transactions,
+  sum(buy_amount) AS total_purchases,
+  sum(sell_amount) AS total_sales,
+  sum(commission) AS total_commissions_paid,
+  round(avg(commission), 2) AS avg_commission_per_trade,
+  CASE 
+    WHEN (sum(buy_amount) + sum(sell_amount)) = 0 
+    THEN 0 
+    ELSE round(100.0 * sum(commission) / (sum(buy_amount) + sum(sell_amount)), 4) 
+  END AS commission_rate_pct,
+  count(CASE WHEN t.type = "BUY" THEN 1 END) AS buy_transactions,
+  count(CASE WHEN t.type = "SELL" THEN 1 END) AS sell_transactions,
+  round((sum(buy_amount) - sum(sell_amount)), 2) AS net_investment_flow,
+  
+  c, b, a, s, customer_transactions
+ORDER BY total_purchases DESC;
+
+
+
+
+
+
+
+
+Asset Distribution by Sector
+// Asset distribution + GRAPH VIEW
+MATCH (a:Asset)-[:BELONGS_TO]->(s:Sector)
+WITH s, collect(a) AS sector_assets, count(a) AS asset_count
+RETURN s.name AS sector, 
+       [asset IN sector_assets | asset.symbol] AS assets, 
+       asset_count,
+       // GRAPH VISUALIZATION
+       s, sector_assets
+ORDER BY asset_count DESC;
+
+
+
+
+// Portfolio verification + GRAPH VIEW
+MATCH (p:Portfolio)-[contains:CONTAINS]->(a:Asset)
+WITH p, collect({asset: a, shares: contains.shares}) AS holdings_detail,
+     count(a) AS total_holdings,
+     sum(contains.shares * a.currentPrice) AS calculated_value
+RETURN p.portfolioId AS portfolio, 
+       p.name AS portfolio_name,
+       total_holdings,
+       round(calculated_value, 2) AS calculated_value,
+       p.totalValue AS reported_value,
+       round(abs(calculated_value - p.totalValue), 2) AS value_difference,
+       CASE 
+         WHEN abs(calculated_value - p.totalValue) < 1000 THEN " Accurate"
+         WHEN abs(calculated_value - p.totalValue) < 10000 THEN " Minor Variance"
+         ELSE " Major Discrepancy"
+       END AS status,
+       // GRAPH VISUALIZATION
+       p, [holding IN holdings_detail | holding.asset] AS portfolio_assets
+ORDER BY portfolio;
+
+
+
+///customer segementation network
+MATCH path = (gr:GeographicRegion)<-[:LOCATED_IN]-(c:Customer)-[:HAS_RISK_PROFILE]->(rp:RiskProfile)
+MATCH (c)-[:OWNS]->(p:Portfolio)-[:CONTAINS]->(a:Asset)
+WITH path, gr, c, rp, p, a,
+  CASE 
+    WHEN c.age < 35 AND rp.riskLevel >= 2 THEN "Young Aggressive"
+    WHEN c.age < 35 AND rp.riskLevel = 1 THEN "Young Conservative"
+    WHEN c.age >= 35 AND c.age <= 50 THEN "Mid-Career"
+    WHEN c.age > 50 THEN "Pre-Retirement"
+    ELSE "Balanced"
+  END AS segment
+WHERE segment IN ["Young Aggressive", "Mid-Career"]
+RETURN path
+LIMIT 150;
+
+
+////Broker Performance Network
+// PURE GRAPH VIEW: Broker transaction network
+MATCH path = (c:Customer)-[:EXECUTED]->(t:Transaction)<-[:FACILITATES]-(b:Broker)
+MATCH (t)-[:INVOLVES]->(a:Asset)-[:BELONGS_TO]->(s:Sector)
+WHERE t.totalAmount > 10000 // Significant transactions
+RETURN path, s
+LIMIT 100;
+
+
+
+
+///Investment Advisor Effectiveness Analysis
+// Analyze investment advisor performance with client satisfaction
+MATCH (ia:InvestmentAdvisor)<-[:ADVISED_BY]-(c:Customer)-[:OWNS]->(p:Portfolio)-[contains:CONTAINS]->(a:Asset)
+MATCH (c)-[:HAS_RISK_PROFILE]->(rp:RiskProfile)
+WITH ia, c, rp, p,
+     sum(contains.shares * contains.purchasePrice) AS invested,
+     sum(contains.shares * a.currentPrice) AS current_value,
+     avg(a.volatility) AS portfolio_risk,
+     count(DISTINCT a) AS diversification
+WITH ia,
+     count(DISTINCT c) AS client_count,
+     avg((current_value - invested) / invested * 100) AS avg_client_return,
+     avg(portfolio_risk) AS avg_risk_managed,
+     avg(diversification) AS avg_diversification,
+     sum(current_value) AS total_assets_managed,
+     count(CASE WHEN portfolio_risk <= rp.maxVolatility THEN 1 END) AS compliant_clients,
+     count(c) AS total_clients
+RETURN ia.name AS advisor_name,
+       ia.specialization AS specialization,
+       ia.experience AS years_experience,
+       client_count,
+       round(total_assets_managed, 0) AS assets_under_management,
+       round(avg_client_return, 2) AS avg_client_return_pct,
+       round(avg_risk_managed, 3) AS avg_risk_level,
+       round(avg_diversification, 1) AS avg_portfolio_diversification,
+       round(100.0 * compliant_clients / total_clients, 1) AS risk_compliance_pct,
+       CASE 
+         WHEN avg_client_return > 8 AND (100.0 * compliant_clients / total_clients) > 90 THEN "⭐ Top Performer"
+         WHEN avg_client_return > 5 AND (100.0 * compliant_clients / total_clients) > 80 THEN "👍 Strong Advisor"
+         WHEN avg_client_return > 2 THEN "📊 Average Performance"
+         ELSE "📉 Needs Improvement"
+       END AS advisor_rating
+ORDER BY avg_client_return DESC, risk_compliance_pct DESC;
+
+
+/// Check for portfolio value discrepancies
+MATCH (p:Portfolio)-[contains:CONTAINS]->(a:Asset)
+WITH p, sum(contains.shares * a.currentPrice) AS calculated_value
+RETURN p.portfolioId AS portfolio_id,
+       p.name AS portfolio_name,
+       p.totalValue AS reported_value,
+       round(calculated_value, 2) AS calculated_value,
+       round(abs(p.totalValue - calculated_value), 2) AS difference,
+       CASE 
+         WHEN abs(p.totalValue - calculated_value) < 1000 THEN " Accurate"
+         WHEN abs(p.totalValue - calculated_value) < 10000 THEN " Minor Variance"
+         ELSE " Major Discrepancy"
+       END AS status
+ORDER BY difference DESC;

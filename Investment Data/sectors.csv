@@ -1,0 +1,13 @@
+sectorId,name,description
+TECH,Technology,"Software, hardware, and tech services"
+FINANCE,Financial Services,"Banks, insurance, and financial institutions"
+HEALTHCARE,Healthcare,"Healthcare, pharmaceuticals, and biotechnology"
+ENERGY,Energy,"Oil, gas, renewable energy, and utilities"
+REALESTATE,Real Estate,Real estate investment trusts and property
+CONSUMER,Consumer Goods,"Retail, consumer products, and services"
+INDUSTRIAL,Industrials,"Manufacturing, aerospace, and defense"
+MATERIALS,Materials,"Mining, chemicals, and construction materials"
+UTILITIES,Utilities,"Electric, water, and gas utilities"
+TELECOM,Telecommunications,Telecom services and infrastructure
+MEDIA,Media & Entertainment,"Entertainment, media, and content"
+TRANSPORT,Transportation,"Airlines, shipping, and logistics"

@@ -1,0 +1,3 @@
+brokerId,name,commissionRate,minCommission,rating
+BROKER001,Premium Investment Services,0.005,4.95,4.5
+BROKER002,Discount Trading Co,0.002,1.0,4.2

@@ -1,0 +1,9 @@
+trendId,name,direction,strength,startDate,description
+BULL_2024,Bull Market 2024,UPWARD,0.75,2024-01-01,Strong upward market trend with tech leadership
+VOLATILE_Q2,Q2 Volatility,SIDEWAYS,0.6,2024-04-01,High volatility period due to Fed policy uncertainty
+RATE_HIKES,Interest Rate Increases,UPWARD,0.85,2023-06-01,Federal Reserve raising interest rates to combat inflation
+TECH_CORRECTION,Technology Sector Correction,DOWNWARD,0.7,2024-03-15,Technology stocks experiencing correction after overvaluation
+ESG_GROWTH,ESG Investment Growth,UPWARD,0.65,2023-01-01,"Increased focus on environmental, social, and governance investing"
+ENERGY_BOOM,Energy Sector Revival,UPWARD,0.8,2023-09-01,Energy sector recovery driven by geopolitical factors
+INFLATION_CONCERNS,Inflation Pressures,UPWARD,0.55,2023-03-01,Persistent inflation affecting consumer spending and investments
+AI_REVOLUTION,AI Technology Revolution,UPWARD,0.9,2023-11-01,Artificial intelligence driving massive technology sector growth

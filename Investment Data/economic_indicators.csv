@@ -1,0 +1,6 @@
+indicatorId,name,currentValue,previousValue,unit,lastUpdated,trend,impact
+GDP_GROWTH,GDP Growth Rate,2.5,2.1,Percentage,2024-06-15,POSITIVE,HIGH
+INFLATION,Consumer Price Index,3.2,3.5,Percentage,2024-06-01,NEGATIVE,HIGH
+UNEMPLOYMENT,Unemployment Rate,3.8,4.1,Percentage,2024-06-10,NEGATIVE,MEDIUM
+FED_RATE,Federal Funds Rate,5.25,5.0,Percentage,2024-05-20,POSITIVE,HIGH
+VIX,Volatility Index,18.5,22.1,Index,2024-06-20,NEGATIVE,MEDIUM
