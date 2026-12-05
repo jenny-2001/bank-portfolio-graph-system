@@ -47,4 +47,4 @@ streamlit run main.py --server.port 8502
 - Interactive Streamlit interface
 
 ## Author
-Jenny
+Sofia
